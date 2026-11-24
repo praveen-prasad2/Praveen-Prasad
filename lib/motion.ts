@@ -10,6 +10,7 @@ export const REDUCED_OK = '(prefers-reduced-motion: no-preference)';
  *  [data-split]  words/chars of a <Split> rise out of their masks
  *  [data-fade]   element fades up
  *  [data-kicker] hairline draws across, labels slide in
+ *  [data-type]   the chars of a <Split> appear one at a time, like typing (value = seconds per char)
  */
 export function revealCommon(scope: Element) {
   gsap.utils.toArray<HTMLElement>('[data-split]', scope).forEach((el) => {
@@ -20,6 +21,32 @@ export function revealCommon(scope: Element) {
       stagger: 0.055,
       ease: 'power4.out',
       scrollTrigger: { trigger: el, start: 'top 86%' },
+    });
+  });
+
+  gsap.utils.toArray<HTMLElement>('[data-type]', scope).forEach((el) => {
+    const chars = el.querySelectorAll('.sc');
+    // The caret is made here, not by React, because it hops along behind each new character.
+    let caret = el.querySelector<HTMLElement>('.caret');
+    if (!caret) {
+      caret = document.createElement('span');
+      caret.className = 'caret';
+      caret.setAttribute('aria-hidden', 'true');
+      el.appendChild(caret);
+    }
+    const cursor = caret;
+    gsap.set(chars, { visibility: 'hidden' });
+    gsap.to(chars, {
+      visibility: 'visible',
+      duration: 0.01,
+      ease: 'none',
+      stagger: {
+        each: Number(el.dataset.type) || 0.035,
+        onStart(this: gsap.core.Tween) {
+          (this.targets()[0] as Element).after(cursor);
+        },
+      },
+      scrollTrigger: { trigger: el, start: 'top 82%' },
     });
   });
 

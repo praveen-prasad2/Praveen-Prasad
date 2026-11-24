@@ -1,58 +1,51 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
 import { gsap } from 'gsap';
-import MagneticButton from '@/components/ui/MagneticButton';
 import RollText from './RollText';
-import Split from './Split';
+import { Star } from './doodles';
 import useIsoLayoutEffect from '@/lib/useIsoLayoutEffect';
 import { REDUCED_OK } from '@/lib/motion';
+import { NAV_LINKS } from './nav';
 import data from '@/data/portfolio.json';
 
-/** Sits fixed behind the page; its clipped wrapper scrolls into view so the footer is uncovered, not scrolled in. */
-export default function Footer() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const markRef = useRef<HTMLAnchorElement>(null);
+const ELSEWHERE: [string, string][] = [
+  ['ProductShare', data.projects[0].link],
+  ['Duoph', 'https://www.duoph.in/'],
+  ['Beegains Academy', data.projects[1].link],
+  ['Zenith Drugstore', data.projects[2].link],
+];
 
-  // Fit the wordmark to the full footer width.
-  useEffect(() => {
-    const mark = markRef.current;
-    if (!mark) return;
-    const fit = () => {
-      mark.style.fontSize = '100px';
-      const inner = mark.firstElementChild as HTMLElement | null;
-      const available = mark.clientWidth;
-      const natural = inner?.scrollWidth ?? available;
-      if (natural > 0) mark.style.fontSize = `${Math.floor((100 * available * 0.97) / natural)}px`;
-    };
-    fit();
-    document.fonts?.ready.then(fit).catch(() => {});
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, []);
+/** The footer rises from the bottom as a dark sheet, its corners tightening as it settles. */
+export default function Footer() {
+  const root = useRef<HTMLElement>(null);
 
   useIsoLayoutEffect(() => {
-    const el = wrap.current;
+    const el = root.current;
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add(
       REDUCED_OK,
       () => {
-        gsap.from('.footer-mark .sc', {
-          yPercent: 105,
-          duration: 1.2,
-          stagger: 0.035,
-          ease: 'power4.out',
-          scrollTrigger: { trigger: el, start: 'top 65%' },
-        });
-        gsap.from('.footer-top > *', {
-          y: 30,
+        gsap.fromTo(
+          el,
+          { y: 160, scale: 0.92, borderTopLeftRadius: 90, borderTopRightRadius: 90 },
+          {
+            y: 0,
+            scale: 1,
+            borderTopLeftRadius: 36,
+            borderTopRightRadius: 36,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 35%', scrub: true },
+          }
+        );
+        gsap.from(el.querySelectorAll('.footer-main > *, .footer-bottom'), {
+          y: 50,
           autoAlpha: 0,
-          duration: 0.9,
+          duration: 1.1,
           stagger: 0.08,
           ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 75%' },
+          scrollTrigger: { trigger: el, start: 'top 60%' },
         });
       },
       el
@@ -61,36 +54,59 @@ export default function Footer() {
   }, []);
 
   return (
-    <div ref={wrap} className="footer-reveal">
-      <footer className="site-footer">
-        <div className="footer-top">
-          <div className="socials">
+    <footer ref={root} className="site-footer">
+      <div className="footer-top">
+        <a className="bracket has-roll" href="#home">
+          <RollText>Back to top</RollText>
+        </a>
+      </div>
+
+      <div className="footer-main">
+        <div className="footer-intro">
+          <a className="logo" href="#home" aria-label={`${data.about.name}, back to top`}>
+            Praveen
+            <Star />
+          </a>
+          <p>
+            I&rsquo;m even better in conversation.
+            <br />
+            Say hi at <a href={`mailto:${data.about.email}`}>{data.about.email}</a>
+          </p>
+          <div className="footer-socials">
             {data.about.socials.map((s) => (
-              <a href={s.url} key={s.id} target="_blank" rel="noreferrer" className="has-roll">
-                <RollText>{s.platform}</RollText> <ArrowUpRight size={14} />
+              <a key={s.id} href={s.url} target="_blank" rel="noreferrer" className="has-roll">
+                <RollText>{s.platform}</RollText>
               </a>
             ))}
           </div>
-          <MagneticButton as="a" href="#home" className="back-top" aria-label="Back to top">
-            <ArrowUp size={20} />
-          </MagneticButton>
         </div>
 
-        <a ref={markRef} className="footer-mark" href="#home" aria-label="Praveen Prasad home">
-          <span>
-            <Split text="Praveen Prasad." decorative />
-          </span>
-        </a>
+        <nav className="footer-nav" aria-label="Footer">
+          {NAV_LINKS.map(([name, id], i) => (
+            <a key={id} href={`#${id}`} className="has-roll">
+              <RollText>{name}</RollText>
+              <small>0{i + 1}</small>
+            </a>
+          ))}
+          {ELSEWHERE.map(([name, href], i) => (
+            <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="has-roll">
+              <RollText>{name}</RollText>
+              <small>0{NAV_LINKS.length + i + 1}</small>
+            </a>
+          ))}
+        </nav>
+      </div>
 
-        <div className="footer-bottom">
-          <span className="micro">
-            © {new Date().getFullYear()} {data.about.name} · Full stack developer in Kerala, India
-          </span>
-          <a className="micro" href={`mailto:${data.about.email}`}>
-            {data.about.email}
-          </a>
-        </div>
-      </footer>
-    </div>
+      <div className="footer-bottom label">
+        <span>Handmade with ❤ in Kerala, India</span>
+        <span>
+          © {new Date().getFullYear()} {data.about.name} · Full stack developer in Kerala, India
+        </span>
+      </div>
+
+      <div className="footer-giant" aria-hidden="true">
+        <span className="display">Stay curious</span>
+      </div>
+    </footer>
   );
 }

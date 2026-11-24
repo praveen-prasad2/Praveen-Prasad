@@ -1,64 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import MagneticButton from '@/components/ui/MagneticButton';
-import RollText from './RollText';
-import useIsoLayoutEffect from '@/lib/useIsoLayoutEffect';
 import data from '@/data/portfolio.json';
-
-const navLinks: [string, string][] = [['About', 'about'], ['Services', 'services'], ['Contact', 'contact']];
+import { Star } from './doodles';
+import { NAV_LINKS } from './nav';
 
 export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
   const openRef = useRef(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const current = hovered ?? active;
 
-  // Scroll spy
-  useEffect(() => {
-    const ids = ['home', ...navLinks.map(([, id]) => id)];
-    const targets = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          setActive(id === 'home' ? null : id);
-        });
-      },
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-    targets.forEach((t) => observer.observe(t));
-    return () => observer.disconnect();
-  }, []);
-
-  // Slide the pill indicator under the hovered / active link
-  useIsoLayoutEffect(() => {
-    const nav = navRef.current;
-    const indicator = indicatorRef.current;
-    if (!nav || !indicator) return;
-    const place = () => {
-      const link = current ? nav.querySelector<HTMLAnchorElement>(`a[href="#${current}"]`) : null;
-      if (!link) {
-        indicator.style.opacity = '0';
-        return;
-      }
-      indicator.style.opacity = '1';
-      indicator.style.width = `${link.offsetWidth}px`;
-      indicator.style.transform = `translateX(${link.offsetLeft}px)`;
-    };
-    place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
-  }, [current]);
-
-  // Hide on scroll down, reveal on scroll up
+  // Hide on scroll down, come back on scroll up.
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -66,15 +19,13 @@ export default function Header() {
       start: 0,
       end: 'max',
       onUpdate: (self) => {
-        const hide = self.direction === 1 && self.scroll() > 180 && !openRef.current;
-        header.classList.toggle('is-hidden', hide);
-        header.classList.toggle('is-scrolled', self.scroll() > 40);
+        header.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 160 && !openRef.current);
       },
     });
     return () => trigger.kill();
   }, []);
 
-  // Menu: escape to close, lock scrolling while open
+  // Escape closes; scrolling is locked while the menu is open.
   useEffect(() => {
     openRef.current = open;
     document.documentElement.classList.toggle('menu-locked', open);
@@ -89,64 +40,43 @@ export default function Header() {
   return (
     <>
       <header ref={headerRef} className={open ? 'site-header menu-open' : 'site-header'}>
-        <a className="wordmark" href="#home" aria-label="Praveen Prasad home">
-          Praveen Prasad<span>.</span>
+        <a className="logo" href="#home" aria-label={`${data.about.name}, back to top`} onClick={() => setOpen(false)}>
+          Praveen
+          <Star />
         </a>
-
-        <nav ref={navRef} className="nav" aria-label="Main navigation" onMouseLeave={() => setHovered(null)}>
-          <span ref={indicatorRef} className="nav-indicator" aria-hidden="true" />
-          {navLinks.map(([name, id]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={current === id ? 'is-current' : undefined}
-              aria-current={active === id ? 'true' : undefined}
-              onMouseEnter={() => setHovered(id)}
-              onFocus={() => setHovered(id)}
-              onBlur={() => setHovered(null)}
-            >
-              {name}
-            </a>
-          ))}
-        </nav>
-
-        <MagneticButton as="a" href={`mailto:${data.about.email}`} className="nav-cta has-roll">
-          <RollText>Say hello</RollText>
-          <ArrowUpRight size={14} />
-        </MagneticButton>
-
         <button
-          className="menu-toggle"
+          className="burger"
           type="button"
           aria-expanded={open}
-          aria-controls="mobile-menu"
+          aria-controls="site-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen(!open)}
         >
           <i />
           <i />
+          <i />
         </button>
       </header>
 
-      <div id="mobile-menu" className={open ? 'menu-overlay is-open' : 'menu-overlay'}>
-        <nav aria-label="Mobile navigation">
-          {navLinks.map(([name, id], i) => (
+      <div id="site-menu" className={open ? 'takeover is-open' : 'takeover'} aria-hidden={!open}>
+        <nav className="takeover-links" aria-label="Main navigation">
+          {NAV_LINKS.map(([name, id], i) => (
             <a
               key={id}
-              className="menu-link"
+              className="display"
               href={`#${id}`}
               style={{ '--i': i } as CSSProperties}
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
             >
               <span>
-                <small className="micro">0{i + 1}</small>
                 {name}
+                <small>0{i + 1}</small>
               </span>
             </a>
           ))}
         </nav>
-        <div className="menu-foot">
+        <div className="takeover-foot">
           <a href={`mailto:${data.about.email}`} tabIndex={open ? 0 : -1}>
             {data.about.email}
           </a>

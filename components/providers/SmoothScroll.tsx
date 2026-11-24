@@ -36,6 +36,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis?.start();
       ScrollTrigger.refresh();
     };
+    // Overlays (menus, fullscreen views) pause the page scroll while they are open.
+    const onLock = () => lenis?.stop();
+    const onUnlock = () => lenis?.start();
 
     const onAnchorClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -67,6 +70,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     pointer.addEventListener('change', configure);
     document.addEventListener('click', onAnchorClick);
     window.addEventListener('site:ready', onReady);
+    window.addEventListener('scroll:lock', onLock);
+    window.addEventListener('scroll:unlock', onUnlock);
     document.fonts?.ready.then(() => { if (active) ScrollTrigger.refresh(); }).catch(() => {});
 
     return () => {
@@ -75,6 +80,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       pointer.removeEventListener('change', configure);
       document.removeEventListener('click', onAnchorClick);
       window.removeEventListener('site:ready', onReady);
+      window.removeEventListener('scroll:lock', onLock);
+      window.removeEventListener('scroll:unlock', onUnlock);
       gsap.ticker.remove(tick);
       lenis?.destroy();
     };

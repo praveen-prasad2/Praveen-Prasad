@@ -1,36 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Anton, Courier_Prime, Inter_Tight, Nothing_You_Could_Do, Permanent_Marker } from 'next/font/google'
 import SmoothScroll from '@/components/providers/SmoothScroll'
-import PageMascot from '@/components/ui/PageMascot'
 import data from '@/data/portfolio.json'
 
 import './globals.css'
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  axes: ['wdth', 'opsz'],
-  adjustFontFallback: false,
-  variable: '--font-display',
-})
-
-const sans = Inter_Tight({
-  subsets: ['latin'],
-  variable: '--font-sans',
-})
-
-const serif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
-  adjustFontFallback: false,
-})
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
-})
+// Anton stands in for Impact-style poster capitals; the two script faces carry the handwriting.
+const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-display' })
+const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-sans' })
+const mono = Courier_Prime({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-mono' })
+const hand = Nothing_You_Could_Do({ subsets: ['latin'], weight: '400', variable: '--font-hand' })
+const marker = Permanent_Marker({ subsets: ['latin'], weight: '400', variable: '--font-marker' })
 
 // The apex domain redirects here, so www is the canonical host.
 const SITE_URL = 'https://www.praveenprasad.in'
@@ -80,7 +60,7 @@ const personJsonLd = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0c0c0b',
+  themeColor: '#f3f3e9',
 }
 
 export default function RootLayout({
@@ -91,8 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
-      className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${hand.variable} ${marker.variable}`}
     >
       <body>
         <script
@@ -104,8 +83,6 @@ export default function RootLayout({
         </a>
 
         <SmoothScroll>{children}</SmoothScroll>
-
-        <PageMascot />
       </body>
     </html>
   )
