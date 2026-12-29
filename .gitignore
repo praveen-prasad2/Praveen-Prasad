@@ -41,3 +41,4 @@ public/uploads/*
 !public/uploads/*.svg
 !public/uploads/*.png
 
+/.next-verify/

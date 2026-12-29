@@ -1,81 +1,55 @@
 'use client';
 
-import {
-  useEffect,
-  useRef,
-  type MouseEvent,
-  type ReactNode,
-  type AnchorHTMLAttributes,
-  type ButtonHTMLAttributes,
-} from 'react';
-import { gsap } from 'gsap';
-import { cn } from '@/lib/cn';
+import Link from 'next/link';
+import { useRef, type ReactNode } from 'react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
+import { buttonClass } from './button';
 
-type MagneticButtonProps = {
+const MotionLink = motion.create(Link);
+
+type Props = {
   children: ReactNode;
+  variant?: 'primary' | 'secondary';
   className?: string;
-  strength?: number;
-  as?: 'a' | 'button';
-} & (
-  | (AnchorHTMLAttributes<HTMLAnchorElement> & { as?: 'a' })
-  | (ButtonHTMLAttributes<HTMLButtonElement> & { as: 'button' })
-);
+  href?: string;
+  onClick?: () => void;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  external?: boolean;
+};
 
-export default function MagneticButton({
-  children,
-  className,
-  strength = 0.35,
-  as = 'a',
-  ...props
-}: MagneticButtonProps) {
-  const ref = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
-  const quickX = useRef<((v: number) => void) | null>(null);
-  const quickY = useRef<((v: number) => void) | null>(null);
+/** A button or link with a subtle pull toward the cursor. */
+export default function MagneticButton({ children, variant = 'primary', className, href, onClick, type = 'button', disabled, external }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
+  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-
-    quickX.current = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' });
-    quickY.current = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' });
-  }, []);
-
-  const handleMove = (e: MouseEvent) => {
-    const el = ref.current;
-    if (!el || !quickX.current || !quickY.current) return;
-
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    quickX.current(x * strength);
-    quickY.current(y * strength);
+  const move = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - r.left - r.width / 2) * 0.22);
+    y.set((e.clientY - r.top - r.height / 2) * 0.3);
   };
-
-  const handleLeave = () => {
-    quickX.current?.(0);
-    quickY.current?.(0);
+  const leave = () => {
+    x.set(0);
+    y.set(0);
   };
+  const shared = { onPointerMove: move, onPointerLeave: leave, style: { x, y }, className: buttonClass(variant, className) };
 
-  const shared = {
-    ref: ref as never,
-    className: cn('inline-flex will-change-transform', className),
-    onMouseMove: handleMove,
-    onMouseLeave: handleLeave,
-  };
-
-  if (as === 'button') {
-    return (
-      <button {...shared} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>
+  if (href) {
+    return external || href.startsWith('mailto:') ? (
+      <motion.a ref={ref as React.Ref<HTMLAnchorElement>} href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} {...shared}>
         {children}
-      </button>
+      </motion.a>
+    ) : (
+      <MotionLink ref={ref as React.Ref<HTMLAnchorElement>} href={href} {...shared}>
+        {children}
+      </MotionLink>
     );
   }
-
   return (
-    <a {...shared} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+    <motion.button ref={ref as React.Ref<HTMLButtonElement>} type={type} onClick={onClick} disabled={disabled} {...shared}>
       {children}
-    </a>
+    </motion.button>
   );
 }

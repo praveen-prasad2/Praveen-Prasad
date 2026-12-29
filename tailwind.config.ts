@@ -1,35 +1,28 @@
 import type { Config } from 'tailwindcss'
 
+/** The Network's palette: near-black with a hint of green, fog, and one colour per cluster. */
 const config: Config = {
-  content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './data/**/*.ts', './content/**/*.ts'],
   theme: {
+    container: { center: true, padding: { DEFAULT: '1.25rem', sm: '1.5rem', lg: '2.5rem' }, screens: { '2xl': '1320px' } },
     extend: {
       colors: {
-        bg: {
-          DEFAULT: 'rgb(var(--color-bg-rgb) / <alpha-value>)',
-          surface: 'rgb(var(--color-bg-surface-rgb) / <alpha-value>)',
-        },
-        ink: {
-          DEFAULT: 'rgb(var(--color-text-rgb) / <alpha-value>)',
-          muted: 'rgb(var(--color-muted-rgb) / <alpha-value>)',
-        },
-        accent: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
-        mint: 'rgb(var(--color-mint-rgb) / <alpha-value>)',
+        void: '#05080A',
+        fog: '#0B1215',
+        line: { DEFAULT: '#1F2A2E', strong: '#2C3B40' },
+        ink: { DEFAULT: '#E7E5E4', muted: '#A8A29E', faint: '#78716C' },
+        fe: '#3B82F6',
+        be: '#34D399',
+        ai: '#FB923C',
+        fo: '#A78BFA',
+        hub: '#F5F5F4',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-      boxShadow: {
-        glow: '0 0 30px rgba(124, 92, 252, 0.22)',
-        'glow-sm': '0 0 14px rgba(124, 92, 252, 0.16)',
-        'glow-lg': '0 0 56px rgba(124, 92, 252, 0.24)',
-        'glow-mint': '0 0 16px rgba(61, 220, 151, 0.35)',
-      },
+      borderRadius: { panel: '8px' },
     },
   },
   plugins: [],
