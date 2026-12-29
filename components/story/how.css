@@ -1,0 +1,304 @@
+/*
+ * "How I build". Two layouts:
+ *   Wide screens with motion: .how-track is tall and .how-pin sticks inside it, 280vh of scrolling for four steps.
+ *   Everything else: four steps, one under another, each with its own picture.
+ */
+.how-pin > .story,
+.how-names {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .how:not(.is-plain) .how-track {
+    height: 380vh;
+    margin-top: 0;
+  }
+  .how:not(.is-plain) .how-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 68px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 5rem;
+    align-items: center;
+  }
+  .how:not(.is-plain) .how-pin > .story {
+    display: block;
+    justify-self: end;
+    width: min(100%, 640px, (100vh - 210px) * 1.32);
+  }
+  .how:not(.is-plain) .how-names {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+    font-size: 16px;
+    color: #55606e;
+  }
+  .how:not(.is-plain) .how-names span {
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+  .how:not(.is-plain) .how-steps {
+    display: grid;
+    margin: 0;
+  }
+  /* The words swap in place: they fade, they never move. */
+  .how:not(.is-plain) .how-steps > li {
+    grid-area: 1 / 1;
+    display: block;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+  .how:not(.is-plain) .step-visual {
+    display: none;
+  }
+  .how[data-step='0'] .how-steps > li:nth-child(1),
+  .how[data-step='1'] .how-steps > li:nth-child(2),
+  .how[data-step='2'] .how-steps > li:nth-child(3),
+  .how[data-step='3'] .how-steps > li:nth-child(4) {
+    opacity: 1;
+  }
+  .how[data-step='0'] .how-names span:nth-child(1),
+  .how[data-step='1'] .how-names span:nth-child(2),
+  .how[data-step='2'] .how-names span:nth-child(3),
+  .how[data-step='3'] .how-names span:nth-child(4) {
+    color: #11161d;
+    border-color: #11161d;
+  }
+}
+
+/* ---------- The one bubble (wide screens) ---------- */
+.story {
+  --u: calc(100cqw / 680);
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 560 / 424;
+  margin-bottom: 60px;
+  color: #11161d;
+}
+.story-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  container-type: inline-size;
+}
+.story-hidden,
+.story-lines {
+  opacity: 0;
+}
+.story-sheet {
+  clip-path: inset(35.3cqw 10.7% 0 0 round 6.8cqw 6.8cqw 6.8cqw 0);
+}
+.story-live {
+  --sheet: #0b7a3e;
+  opacity: 0;
+}
+.story-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 680 / 560;
+}
+.story-ui .shop-head,
+.story-ui .shop-card {
+  background: #fff;
+}
+.story-ui .shop-draft {
+  opacity: 1;
+}
+.story-ui .shop-head,
+.story-ui .shop-import,
+.story-ui .shop-card {
+  clip-path: inset(0 100% 0 0);
+}
+.story-message {
+  position: absolute;
+  left: 6.8cqw;
+  top: 42.4cqw;
+  transform-origin: 0 0;
+  font-family: var(--font-display);
+  font-size: 7.7cqw;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.story-word {
+  position: relative;
+  display: inline-block;
+}
+.story-word i {
+  position: absolute;
+  inset: auto 0 0.02em;
+  height: 0.085em;
+  background: #11161d;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+.story-row {
+  position: absolute;
+  left: 5cqw;
+  width: 90cqw;
+  height: 12.8cqw;
+  border-radius: 12px;
+  background: #fff;
+  transform-origin: 0 0;
+}
+.story-feature {
+  position: absolute;
+  left: 31cqw;
+  height: 12.8cqw;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 3.95cqw;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+/* Same type as the message, so a word can leave it without a change of face. */
+.story-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.12em 0.3em 0.16em;
+  border-radius: 0.6em 0.6em 0.6em 0.1em;
+  background: #ffc93c;
+  font-family: var(--font-display);
+  font-size: 7.7cqw;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.next-idea {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 14px);
+  border-radius: 18px 18px 18px 3px;
+  background: #ffc93c;
+  padding: 0.55em 0.85em;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+@media (min-width: 640px) {
+  .next-idea {
+    font-size: 1.2rem;
+  }
+}
+
+/* Data moving between the layers. */
+.packet {
+  opacity: 0;
+}
+@keyframes packet {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(76px);
+  }
+}
+.how[data-step='2'] .story .packet {
+  animation: packet 1.5s linear infinite;
+}
+.how[data-step='2'] .story .packet-1 {
+  animation-direction: reverse;
+}
+
+/* ---------- Four stacked steps (small screens): each plays once when it comes into view ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .how[data-motion='steps'] .plays {
+    animation: 0.5s cubic-bezier(0.22, 0.7, 0.25, 1) var(--at, 0s) backwards paused;
+  }
+  .how[data-motion='steps'] .seen .plays {
+    animation-play-state: running;
+  }
+  .how[data-motion='steps'] .plays-in {
+    animation-name: step-in;
+  }
+  .how[data-motion='steps'] .plays-line {
+    animation-name: step-line;
+  }
+  .how[data-motion='steps'] .plays-cut {
+    animation-name: step-cut;
+    animation-duration: 0.7s;
+  }
+  .how[data-motion='steps'] .plays-show {
+    animation-name: step-show;
+  }
+  .how[data-motion='steps'] .plays-open {
+    animation-name: step-open;
+    animation-duration: 0.6s;
+  }
+  .how[data-motion='steps'] .plays-gone,
+  .how[data-motion='steps'] .step-visual .shop-draft {
+    animation: step-gone 0.01s linear 0.6s backwards paused;
+  }
+  .how[data-motion='steps'] .seen .plays-gone,
+  .how[data-motion='steps'] .seen .shop-draft {
+    animation-play-state: running;
+  }
+  .how[data-motion='steps'] .seen .packet {
+    animation: packet 1.5s linear 1.1s 3;
+  }
+  .how[data-motion='steps'] .seen .packet-1 {
+    animation-direction: reverse;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes step-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes step-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes step-cut {
+  from {
+    clip-path: polygon(123% 0, 123% 0, 100% 100%, 100% 100%);
+  }
+}
+@keyframes step-open {
+  from {
+    translate: 0 calc(var(--i) * -76 * var(--u));
+  }
+}
+@keyframes step-gone {
+  from {
+    opacity: 1;
+  }
+}
+
+/*
+ * Small screens: skip layout of this section until it is close, so the first screen is ready sooner.
+ * The height is an estimate that the browser replaces with the real one once it has been drawn.
+ */
+@media (max-width: 1023px) {
+  .how {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2600px;
+  }
+}

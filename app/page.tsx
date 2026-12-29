@@ -9,6 +9,8 @@ import Offers from '@/components/home/Offers';
 import Work from '@/components/home/Work';
 import Bubble from '@/components/story/Bubble';
 import HeroBubble from '@/components/story/HeroBubble';
+import HowMotion from '@/components/story/HowMotion';
+import Story from '@/components/story/Story';
 import { Stage } from '@/components/story/Stages';
 
 const { cta, hero, proof, how, ventures, about, testimonials, contact } = HOME;
@@ -52,28 +54,40 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id={how.id} className="section" aria-labelledby="how-title">
+      <HowMotion id={how.id} className="section" aria-labelledby="how-title">
         <div className="container">
           <h2 id="how-title" className="h2 max-w-3xl">
             {how.title}
           </h2>
           <p className="lead mt-4">{how.text}</p>
-          <ol className="mt-14 space-y-20 md:mt-20 md:space-y-32">
-            {how.steps.map((s) => (
-              <li key={s.name} className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-                <div>
-                  <h3 className="text-[1.9rem] leading-tight md:text-[2.5rem]">{s.name}</h3>
-                  <p className="mt-3 text-[1.2rem] font-semibold leading-snug md:text-[1.35rem]">{s.line}</p>
-                  <p className="mt-3 max-w-[44ch] text-ink-muted">{s.text}</p>
-                </div>
-                <div className="w-full max-w-[640px] lg:justify-self-end">
-                  <Stage visual={s.visual} alt={s.alt} />
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="how-track mt-14 md:mt-20">
+            <div className="how-pin">
+              <div>
+                <p className="how-names" aria-hidden="true">
+                  {how.steps.map((s) => (
+                    <span key={s.name}>{s.name}</span>
+                  ))}
+                </p>
+                <ol className="how-steps space-y-20 md:space-y-32">
+                  {how.steps.map((s) => (
+                    <li key={s.name} className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+                      <div>
+                        <h3 className="text-[1.9rem] leading-tight md:text-[2.5rem]">{s.name}</h3>
+                        <p className="mt-3 text-[1.2rem] font-semibold leading-snug md:text-[1.35rem]">{s.line}</p>
+                        <p className="mt-3 max-w-[44ch] text-ink-muted">{s.text}</p>
+                      </div>
+                      <div className="step-visual w-full max-w-[640px] lg:justify-self-end">
+                        <Stage visual={s.visual} alt={s.alt} />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <Story />
+            </div>
+          </div>
         </div>
-      </section>
+      </HowMotion>
 
       <div className="border-t border-line">
         <Work />
