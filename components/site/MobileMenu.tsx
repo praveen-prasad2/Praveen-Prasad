@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { Menu } from 'lucide-react';
-import { LABELS, NAV } from '@/content/content';
+import type { Link as NavLink } from '@/content/content';
 
 /** Small-screen menu on native <details>, so it opens without JavaScript. The script only closes it again. */
-export default function MobileMenu() {
+export default function MobileMenu({ items, menuLabel, navLabel }: { items: NavLink[]; menuLabel: string; navLabel: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const close = () => ref.current?.removeAttribute('open');
   return (
@@ -24,11 +24,11 @@ export default function MobileMenu() {
     >
       <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-control border-[1.5px] border-line-strong bg-surface [&::-webkit-details-marker]:hidden">
         <Menu size={20} aria-hidden="true" />
-        <span className="sr-only">{LABELS.menu}</span>
+        <span className="sr-only">{menuLabel}</span>
       </summary>
-      <nav aria-label={LABELS.mainNav} className="absolute inset-x-0 top-full border-b border-line bg-surface">
+      <nav aria-label={navLabel} className="absolute inset-x-0 top-full border-b border-line bg-surface">
         <ul className="container py-3">
-          {NAV.map((l) => (
+          {items.map((l) => (
             <li key={l.href}>
               <Link href={l.href} onClick={close} className="block py-3 text-[1.2rem] font-medium">
                 {l.label}

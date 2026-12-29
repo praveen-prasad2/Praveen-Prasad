@@ -1,21 +1,18 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { HOME, PERSON } from '@/content/content';
-import { buttonClass } from '@/components/ui/button';
+import type { HOME } from '@/content/content';
 import Bubble from '@/components/story/Bubble';
 
-const C = HOME.contact;
-
-/** The empty bubble. Send opens a prefilled email; without JavaScript the plain mailto form still works. */
-export default function IdeaForm() {
+/** The empty bubble. Text comes in as props, so the content file stays out of the browser bundle. Send opens a prefilled email; without JavaScript the plain mailto form still works. */
+export default function IdeaForm({ copy: C, email, buttonClassName }: { copy: typeof HOME.contact; email: string; buttonClassName: string }) {
   const field = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState<string>(C.hint);
   const [error, setError] = useState(false);
 
   return (
     <form
-      action={`mailto:${PERSON.email}`}
+      action={`mailto:${email}`}
       method="get"
       noValidate
       onSubmit={(e) => {
@@ -24,7 +21,7 @@ export default function IdeaForm() {
         setError(!idea);
         setStatus(idea ? C.sent : C.empty);
         if (!idea) return field.current?.focus();
-        window.location.href = `mailto:${PERSON.email}?subject=${encodeURIComponent(C.subject)}&body=${encodeURIComponent(idea)}`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(C.subject)}&body=${encodeURIComponent(idea)}`;
       }}
     >
       <input type="hidden" name="subject" value={C.subject} />
@@ -44,7 +41,7 @@ export default function IdeaForm() {
           className="block w-full resize-y rounded-lg bg-transparent font-display text-[1.7rem] font-medium leading-[1.2] tracking-[-0.025em] text-ink caret-ink placeholder:text-[#5C4A12] placeholder:opacity-100 sm:text-[2.6rem]"
         />
         <div className="mt-4 flex justify-end">
-          <button type="submit" className={buttonClass('primary', 'px-8')}>
+          <button type="submit" className={buttonClassName}>
             {C.send}
           </button>
         </div>

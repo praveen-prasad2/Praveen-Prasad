@@ -8,14 +8,15 @@ import IdeaForm from '@/components/home/IdeaForm';
 import Offers from '@/components/home/Offers';
 import Work from '@/components/home/Work';
 import Bubble from '@/components/story/Bubble';
-import { Live, Stage } from '@/components/story/Stages';
+import HeroBubble from '@/components/story/HeroBubble';
+import { Stage } from '@/components/story/Stages';
 
 const { cta, hero, proof, how, ventures, about, testimonials, contact } = HOME;
 
 export default function Home() {
   return (
     <>
-      <section className="container grid items-center gap-12 pb-14 pt-10 md:pt-16 lg:min-h-[calc(88svh-68px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-12">
+      <section className="container grid items-center gap-9 pb-14 pt-8 sm:gap-12 md:pt-16 lg:min-h-[calc(88svh-68px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-12">
         <div>
           <h1 className="text-[2.6rem] leading-[1.02] sm:text-[3.6rem] xl:text-[4.5rem]">
             {hero.title.map((line) => (
@@ -36,7 +37,7 @@ export default function Home() {
         </div>
         <div role="img" aria-label={hero.visualLabel}>
           <div aria-hidden="true">
-            <Live />
+            <HeroBubble />
           </div>
         </div>
       </section>
@@ -185,7 +186,7 @@ export default function Home() {
           </h2>
           <p className="lead mt-4">{contact.text}</p>
           <div className="mt-10">
-            <IdeaForm />
+            <IdeaForm copy={contact} email={PERSON.email} buttonClassName={buttonClass('primary', 'px-8')} />
           </div>
           <div className="mt-12 grid gap-8 border-t border-line-strong pt-8 md:grid-cols-2">
             <div>
@@ -194,7 +195,7 @@ export default function Home() {
                 <a href={`mailto:${PERSON.email}`} className="link break-all py-2">
                   {PERSON.email}
                 </a>
-                <CopyEmail />
+                <CopyEmail labels={{ copy: contact.copy, copied: contact.copied, copyFailed: contact.copyFailed }} email={PERSON.email} className={buttonClass('secondary', 'h-11 px-4 text-[16px]')} />
               </div>
             </div>
             <div>

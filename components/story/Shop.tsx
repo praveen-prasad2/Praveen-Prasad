@@ -28,12 +28,15 @@ export const ART: Record<string, React.ReactNode> = {
 };
 
 /** The finished catalogue screen. Always decorative: the surrounding figure carries the description. */
-export function Shop({ live }: { live?: boolean }) {
+export function Shop({ live, draftFirst }: { live?: boolean; draftFirst?: boolean }) {
   return (
     <div className="shop">
       <div className="shop-head">
         <span className="shop-name">
-          {S.name} <span className="shop-status">{live ? S.live : S.draft}</span>
+          {S.name} <span className="shop-status">
+            {live ? S.live : S.draft}
+            {draftFirst && <span className="shop-draft">{S.draft}</span>}
+          </span>
         </span>
         <span className="shop-link">
           <span>{S.path}</span>

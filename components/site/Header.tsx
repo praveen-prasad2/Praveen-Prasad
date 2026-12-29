@@ -25,7 +25,7 @@ export default function Header() {
           <Link href={HOME.cta.primary.href} className={buttonClass('primary', 'h-11 px-3 text-[15px] sm:px-5 sm:text-[16px]')}>
             {HOME.cta.primary.label}
           </Link>
-          <MobileMenu />
+          <MobileMenu items={NAV} menuLabel={LABELS.menu} navLabel={LABELS.mainNav} />
         </div>
       </div>
     </header>

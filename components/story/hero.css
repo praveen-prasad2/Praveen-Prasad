@@ -1,0 +1,247 @@
+/*
+ * Hero intro, 3.7s, plays once.
+ *   0.15 – 1.55  the message types itself
+ *   1.70 – 2.25  three words lift out while the bubble grows to the size of a screen
+ *   2.10 – 2.35  the screen appears as a sketch, with each word on the part it asked for
+ *   2.45 – 3.35  the sketch fills in: link, PDFs, products
+ *   3.40 – 3.70  Draft turns to Live, and the tail turns from yellow to green
+ * Only transform, opacity and clip-path move. Resting styles are the finished product.
+ */
+.hero-bubble {
+  --out: cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+/* How far each word travels from the message to its part of the sketch, and how small it gets. */
+.hero-message {
+  --w0: 23.5cqw, -41.4cqw;
+  --w1: 29.3cqw, -12.4cqw;
+  --w2: 42.1cqw, -38.2cqw;
+  --tag: 0.36;
+}
+.hero-idea {
+  --sheet: #ffc93c;
+  opacity: 0;
+}
+.hero-wire {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.hero-wire .shop {
+  opacity: 0;
+}
+.hero-ui {
+  background: none;
+}
+.hero-ui .shop-head,
+.hero-ui .shop-card {
+  background: #fff;
+}
+.hero-message {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 40.4cqw;
+  padding-left: 6.8cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 7.7cqw;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  white-space: pre;
+  visibility: hidden;
+}
+.hero-word {
+  position: relative;
+  display: inline-block;
+}
+/* Yellow on yellow: the tag only becomes visible once the sketch is behind it. */
+.hero-word::before {
+  content: '';
+  position: absolute;
+  inset: -0.12em -0.3em -0.16em;
+  border-radius: 0.6em 0.6em 0.6em 0.1em;
+  background: #ffc93c;
+}
+.hero-char {
+  position: relative;
+}
+.hero-char::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 0.04em);
+  top: 0.12em;
+  width: 0.075em;
+  height: 0.95em;
+  background: #11161d;
+  opacity: 0;
+}
+.shop-draft {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: #ebeff3;
+  color: #55606e;
+  opacity: 0;
+}
+
+/* Phones: the message starts at the top of its space, so it is on screen, and the bubble grows downwards. */
+.hero-sheet {
+  --start: inset(calc(100% - 40.4cqw) 10.7% 0 0 round 6.8cqw 6.8cqw 6.8cqw 0);
+}
+.hero-tail {
+  --lift: 0cqw;
+}
+@container (max-width: 430px) {
+  .hero-message {
+    --w0: 23.4cqw, -4.8cqw;
+    --w1: 29.3cqw, 32.7cqw;
+    --w2: 40cqw, 1.4cqw;
+    --tag: 0.52;
+    top: 0;
+    bottom: auto;
+  }
+  .hero-sheet {
+    --start: inset(0 10.7% calc(100% - 40.4cqw) 0 round 6.8cqw 6.8cqw 6.8cqw 0);
+  }
+  .hero-tail {
+    --lift: -53.6cqw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bubble > .bubble-sheet:not(.hero-idea),
+  .hero-bubble > .bubble-tail:not(.hero-idea) {
+    animation: hero-in 0.01s linear 3.4s backwards;
+  }
+  .hero-idea {
+    animation: hero-out 0.3s linear 3.4s backwards;
+  }
+  .hero-sheet {
+    animation:
+      hero-out 0.3s linear 3.4s backwards,
+      hero-grow 0.55s var(--out) 1.7s backwards;
+  }
+  .hero-tail {
+    animation:
+      hero-out 0.3s linear 3.4s backwards,
+      hero-drop 0.55s var(--out) 1.7s backwards;
+  }
+  .hero-wire {
+    animation: hero-in 0.25s linear 2.1s backwards;
+  }
+  .hero-wire .shop {
+    animation: hero-out 0.2s linear 3.4s backwards;
+  }
+  .hero-ui::after {
+    animation: hero-in 0.25s linear 2.1s backwards;
+  }
+  .hero-ui .shop-head {
+    animation: hero-wipe 0.4s var(--out) 2.45s backwards;
+  }
+  .hero-ui .shop-import {
+    animation: hero-wipe 0.4s var(--out) 2.65s backwards;
+  }
+  .hero-ui .shop-card {
+    animation: hero-wipe 0.34s var(--out) 2.85s backwards;
+  }
+  .hero-ui .shop-card:nth-child(2) {
+    animation-delay: 2.93s;
+  }
+  .hero-ui .shop-card:nth-child(3) {
+    animation-delay: 3.01s;
+  }
+  /* A clean switch: a crossfade would show both words at once. */
+  .hero-ui .shop-draft {
+    animation: hero-out 0.01s linear 3.4s backwards;
+  }
+
+  .hero-message {
+    animation: hero-show 3.2s step-end;
+  }
+  .hero-char {
+    animation: hero-in 0.01s linear calc(0.15s + var(--n) * 0.062s) backwards;
+  }
+  .hero-char::after {
+    animation: hero-caret 0.062s linear calc(0.15s + var(--n) * 0.062s);
+  }
+  .hero-message > div:last-child .hero-char:last-child::after {
+    animation-duration: 0.22s;
+  }
+  .hero-rest {
+    animation: hero-out 0.15s linear 1.7s both;
+  }
+  .hero-word {
+    animation:
+      hero-fly 0.5s var(--out) 1.75s both,
+      hero-out 0.12s linear both;
+  }
+  .hero-word-0 {
+    --to: var(--w0);
+    animation-delay: 1.75s, 2.4s;
+  }
+  .hero-word-2 {
+    --to: var(--w2);
+    animation-delay: 1.75s, 2.6s;
+  }
+  .hero-word-1 {
+    --to: var(--w1);
+    animation-delay: 1.75s, 2.82s;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hero-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hero-show {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+@keyframes hero-caret {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hero-grow {
+  from {
+    clip-path: var(--start);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 14px 14px 14px 0);
+  }
+}
+@keyframes hero-drop {
+  from {
+    transform: translateY(var(--lift));
+  }
+}
+@keyframes hero-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes hero-fly {
+  to {
+    transform: translate(var(--to)) scale(var(--tag));
+  }
+}

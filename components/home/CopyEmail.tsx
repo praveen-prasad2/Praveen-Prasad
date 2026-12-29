@@ -1,16 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { HOME, PERSON } from '@/content/content';
-import { buttonClass } from '@/components/ui/button';
+type Labels = { copy: string; copied: string; copyFailed: string };
 
-const C = HOME.contact;
-
-export default function CopyEmail() {
+export default function CopyEmail({ labels: C, email, className }: { labels: Labels; email: string; className: string }) {
   const [label, setLabel] = useState<string>(C.copy);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(PERSON.email);
+      await navigator.clipboard.writeText(email);
       setLabel(C.copied);
     } catch {
       setLabel(C.copyFailed);
@@ -18,9 +15,9 @@ export default function CopyEmail() {
     setTimeout(() => setLabel(C.copy), 2500);
   };
   return (
-    <button type="button" onClick={copy} aria-live="polite" className={buttonClass('secondary', 'h-11 px-4 text-[16px]')}>
+    <button type="button" onClick={copy} aria-live="polite" className={className}>
       {label}
-      {label === C.copy && <span className="sr-only"> {PERSON.email}</span>}
+      {label === C.copy && <span className="sr-only"> {email}</span>}
     </button>
   );
 }
