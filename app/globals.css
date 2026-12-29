@@ -2,142 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The Network — deep, calm, intelligent. Near-black with a hint of green; bloom lives only in the canvas. */
-
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
   html {
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-  }
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-stopped {
-    overflow: clip;
+    scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-void font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-[17px] leading-[1.6] text-ink antialiased md:text-[18px];
   }
   ::selection {
-    background: #fb923c;
-    color: #05080a;
+    background: #11161d;
+    color: #fff;
   }
   :focus-visible {
-    outline: 2px solid #fb923c;
+    outline: 3px solid #11161d;
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   h1,
   h2,
   h3 {
     @apply font-display font-semibold;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 }
 
 @layer components {
-  /* Solid dark panel with a 1px border and a sharp 8px radius. No glass. */
-  .panel {
-    @apply rounded-panel border border-line bg-fog;
-  }
-  /* Small uppercase monospace labels: node names, data, section labels. */
-  .label {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted;
-  }
   .section {
-    @apply relative border-t border-line bg-void py-24 md:py-32;
+    @apply py-20 md:py-32;
+  }
+  .h2 {
+    @apply text-[2rem] leading-[1.1] md:text-[3.25rem] md:leading-[1.05];
   }
   .lead {
-    @apply text-base leading-relaxed text-ink-muted md:text-lg;
+    @apply max-w-read text-ink-muted md:text-[19px];
+  }
+  .label {
+    @apply text-[15px] text-ink-muted;
+  }
+  .panel {
+    @apply rounded-panel border border-line bg-surface;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted;
+    @apply inline-flex items-center rounded-md bg-slate-1 px-2.5 py-1 text-[15px] leading-snug text-ink;
   }
-  .link-underline {
-    @apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
+  /* Marks a fact only Praveen can supply. */
+  .placeholder {
+    @apply rounded-md border border-dashed border-ink-muted px-2 py-0.5 text-[15px] text-ink-muted;
   }
-  .prose-network p {
-    @apply mt-4 leading-relaxed text-ink-muted;
+  .link {
+    @apply underline decoration-line-strong decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-ink;
   }
-  .prose-network h2 {
+  .prose-page p {
+    @apply mt-4 text-ink-muted;
+  }
+  .prose-page h2 {
     @apply mt-12 text-2xl text-ink md:text-3xl;
   }
-  .prose-network ul {
-    @apply mt-4 space-y-2;
+  .prose-page ul {
+    @apply mt-4 list-disc space-y-2 pl-5 text-ink-muted marker:text-slate-3;
   }
-  .prose-network li {
-    @apply relative pl-5 text-ink-muted;
+  .prose-page strong {
+    @apply font-semibold text-ink;
   }
-  .prose-network li::before {
-    content: '';
-    @apply absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-ai;
+  .prose-page a {
+    @apply text-ink underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-ink;
   }
-  .prose-network a {
-    @apply text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink;
-  }
-}
-
-/* ---------- Loader: "initializing network..." (pure CSS, so it runs before JavaScript) ---------- */
-#loader {
-  display: none;
-}
-.boot-network #loader {
-  display: flex;
-  animation: loader-out 0.5s ease 1.55s forwards;
-}
-.boot-skip #loader {
-  display: none !important;
-}
-#loader [data-skip] {
-  display: none;
-}
-.boot-repeat #loader [data-skip] {
-  display: inline-flex;
-}
-.type-line {
-  display: block;
-  width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  animation: type 0.42s steps(28, end) forwards;
-}
-.type-line::after {
-  content: '_';
-  color: #fb923c;
-}
-@keyframes type {
-  to {
-    width: 30ch;
-  }
-}
-@keyframes loader-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-/* ---------- Custom cursor (fine pointers only) ---------- */
-@media (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
-}
-
-/* Pulses for "learning" and "coming soon" markers. */
-@keyframes slow-pulse {
-  50% {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-}
-.slow-pulse {
-  animation: slow-pulse 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,19 +82,17 @@
   }
 }
 
-/* ---------- Printing the résumé ---------- */
 @media print {
   body > header,
   body > footer,
-  [data-print-hide],
-  #loader {
+  [data-print-hide] {
     display: none !important;
   }
   body {
     background: #fff !important;
-    color: #000;
   }
   @page {
+    size: A4;
     margin: 14mm;
   }
 }

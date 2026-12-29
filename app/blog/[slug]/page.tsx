@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { COPY, PERSON, SITE } from '@/data/network';
+import { PAGES, PERSON, SITE } from '@/content/content';
 import { POSTS, formatDate, getPost } from '@/content/blog';
 import { SERVICE_PAGES } from '@/content/service-pages';
 import { pageMetadata } from '@/lib/seo';
@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { Breadcrumbs, CtaBand, PostCard, SectionTitle } from '@/components/ui/Page';
 import RichText, { plainText } from '@/components/ui/RichText';
 
-const C = COPY.pages.blog;
+const C = PAGES.blog;
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
@@ -29,7 +29,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <article className="container max-w-3xl pb-16 pt-28 md:pt-36">
+      <article className="container max-w-3xl pb-16 pt-10 md:pt-16">
         <Breadcrumbs
           items={[
             { name: C.h1, href: '/blog' },
@@ -38,20 +38,20 @@ export default async function PostPage({ params }: Props) {
         />
         <header>
           <p className="label">
-            {post.tag} · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readMinutes} {C.minRead}
+            {post.tag}, <time dateTime={post.date}>{formatDate(post.date)}</time>, {post.readMinutes} {C.minRead}
           </p>
-          <h1 className="mt-4 text-4xl leading-[1.05] md:text-6xl">{post.title}</h1>
+          <h1 className="mt-3 text-[2.3rem] leading-[1.08] md:text-[3.4rem]">{post.title}</h1>
           <p className="lead mt-6">{post.description}</p>
-          <p className="mt-6 text-sm text-ink-muted">
+          <p className="mt-6 text-ink-muted">
             {C.by}{' '}
-            <Link href="/" className="text-ink link-underline">
+            <Link href="/" className="link text-ink">
               {PERSON.name}
             </Link>
             , {PERSON.role}, {PERSON.location}
           </p>
         </header>
 
-        <div className="prose-network mt-10 border-t border-line pt-2">
+        <div className="prose-page mt-10 border-t border-line-strong pt-4">
           {post.sections.map((s, i) => (
             <section key={i}>
               {s.heading && <h2>{s.heading}</h2>}
@@ -74,19 +74,19 @@ export default async function PostPage({ params }: Props) {
         </div>
 
         {service && (
-          <Link href={`/${service.slug}`} className="panel group mt-12 flex items-center justify-between gap-4 p-6 transition-colors hover:border-line-strong">
+          <Link href={`/${service.slug}`} className="panel mt-12 flex items-center justify-between gap-4 p-6 transition-colors duration-200 hover:border-ink">
             <span>
               <span className="label block">{C.related}</span>
-              <span className="mt-2 block text-lg">{service.h1}</span>
+              <span className="mt-1 block font-semibold">{service.h1}</span>
             </span>
-            <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition group-hover:translate-x-1" />
+            <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
           </Link>
         )}
       </article>
 
       <section className="container pb-20" aria-labelledby="more-posts">
         <SectionTitle id="more-posts">{C.more}</SectionTitle>
-        <ul className="grid gap-5 md:grid-cols-2">
+        <ul className="grid gap-10 md:grid-cols-2">
           {more.map((p) => (
             <PostCard key={p.slug} post={p} />
           ))}
@@ -105,7 +105,7 @@ export default async function PostPage({ params }: Props) {
           inLanguage: 'en-IN',
           url: `${SITE.url}/blog/${post.slug}`,
           mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
-          image: `${SITE.url}/opengraph-image`,
+          image: `${SITE.url}/og.png`,
           author: { '@id': `${SITE.url}/#person` },
           publisher: { '@id': `${SITE.url}/#person` },
           articleBody: post.sections

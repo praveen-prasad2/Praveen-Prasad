@@ -1,57 +1,218 @@
-import { COPY, CONTACT_LINKS, PERSON } from '@/data/network';
-import NetworkStage from '@/components/network/NetworkStage';
-import ClassicView from '@/components/ui/ClassicView';
-import ConnectForm from '@/components/ui/ConnectForm';
-import ExploreUI from '@/components/ui/ExploreUI';
-import Hero from '@/components/ui/Hero';
-import Loader from '@/components/ui/Loader';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight, Download } from 'lucide-react';
+import { HOME, JOBS, PERSON, SOCIALS, STACK, TESTIMONIALS } from '@/content/content';
+import { buttonClass } from '@/components/ui/button';
+import CopyEmail from '@/components/home/CopyEmail';
+import IdeaForm from '@/components/home/IdeaForm';
+import Offers from '@/components/home/Offers';
+import Work from '@/components/home/Work';
+import Bubble from '@/components/story/Bubble';
+import { Live, Stage } from '@/components/story/Stages';
 
-const C = COPY.contact;
+const { cta, hero, proof, how, ventures, about, testimonials, contact } = HOME;
 
-/**
- * Home: loader → hero over the live network → Explore mode (full screen) → the Classic content
- * (server-rendered for search engines and screen readers) → "Add yourself to the network".
- * The header's Network / Classic toggle decides whether the live network runs at all.
- */
 export default function Home() {
   return (
     <>
-      <Loader />
-      <NetworkStage />
-      <Hero />
-      <ClassicView />
-
-      {/* Contact: the network shows through, so the visitor's node can join it. */}
-      <section id={C.id} data-stage-through className="relative z-10 border-t border-line py-24 md:py-32" aria-labelledby="contact-title">
-        <div className="container grid gap-12 lg:grid-cols-[minmax(0,560px)_1fr]">
-          <div>
-            <p className="label">{C.label}</p>
-            <h2 id="contact-title" className="mt-5 text-5xl leading-[0.98] md:text-7xl">
-              {C.title}
-            </h2>
-            <p className="lead mt-6 max-w-lg">{C.lead}</p>
-            <div className="mt-10">
-              <ConnectForm />
-            </div>
-            <p className="label mt-10">{C.linksLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {CONTACT_LINKS.map((c) => (
-                <li key={c.label}>
-                  <a href={c.href} {...(c.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className="chip !text-ink transition-colors hover:border-ink-muted">
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 flex items-start gap-3 text-[15px] text-ink-muted">
-              <span className="label shrink-0 pt-0.5">{C.statusLabel}</span>
-              {PERSON.status}
-            </p>
+      <section className="container grid items-center gap-12 pb-14 pt-10 md:pt-16 lg:min-h-[calc(88svh-68px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-12">
+        <div>
+          <h1 className="text-[2.6rem] leading-[1.02] sm:text-[3.6rem] xl:text-[4.5rem]">
+            {hero.title.map((line) => (
+              <span key={line} className="block">
+                {line}{' '}
+              </span>
+            ))}
+          </h1>
+          <p className="mt-5 max-w-[46ch] text-[18px] text-ink-muted md:mt-7 md:text-[20px]">{hero.text}</p>
+          <div className="mt-7 flex flex-wrap gap-3 md:mt-9">
+            <Link href={cta.primary.href} className={buttonClass('primary', 'px-4 sm:px-6')}>
+              {cta.primary.label}
+            </Link>
+            <Link href={cta.secondary.href} className={buttonClass('secondary', 'px-4 sm:px-6')}>
+              {cta.secondary.label}
+            </Link>
+          </div>
+        </div>
+        <div role="img" aria-label={hero.visualLabel}>
+          <div aria-hidden="true">
+            <Live />
           </div>
         </div>
       </section>
 
-      <ExploreUI />
+      <section aria-label={proof.label} className="border-y border-line">
+        <ul className="container flex flex-col gap-1 py-6 sm:flex-row sm:flex-wrap sm:gap-x-14">
+          {proof.items.map((p) => (
+            <li key={p.text} className="text-ink-muted">
+              <strong className="font-semibold text-ink">{p.strong}</strong> {p.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id={how.id} className="section" aria-labelledby="how-title">
+        <div className="container">
+          <h2 id="how-title" className="h2 max-w-3xl">
+            {how.title}
+          </h2>
+          <p className="lead mt-4">{how.text}</p>
+          <ol className="mt-14 space-y-20 md:mt-20 md:space-y-32">
+            {how.steps.map((s) => (
+              <li key={s.name} className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+                <div>
+                  <h3 className="text-[1.9rem] leading-tight md:text-[2.5rem]">{s.name}</h3>
+                  <p className="mt-3 text-[1.2rem] font-semibold leading-snug md:text-[1.35rem]">{s.line}</p>
+                  <p className="mt-3 max-w-[44ch] text-ink-muted">{s.text}</p>
+                </div>
+                <div className="w-full max-w-[640px] lg:justify-self-end">
+                  <Stage visual={s.visual} alt={s.alt} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div className="border-t border-line">
+        <Work />
+      </div>
+
+      <Offers />
+
+      <section id={ventures.id} className="section border-t border-line" aria-labelledby="ventures-title">
+        <div className="container">
+          <h2 id="ventures-title" className="h2">
+            {ventures.title}
+          </h2>
+          <ul className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-12">
+            {ventures.items.map((v) => (
+              <li key={v.name} className="flex flex-col">
+                <div className="flex-1 border-t border-line-strong pt-5">
+                  <h3 className="text-[1.6rem]">{v.name}</h3>
+                  <p className="font-medium">{v.role}</p>
+                  <p className="mt-2 text-ink-muted">{v.text}</p>
+                  {!v.url && (
+                    <Bubble className="mt-5 w-fit [--radius:24px]" contentClassName="px-7 py-4">
+                      <span aria-hidden="true" className="typing-dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    </Bubble>
+                  )}
+                  {v.url && (
+                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-flex items-center gap-1 py-2 font-semibold">
+                      {v.linkLabel} <ArrowUpRight size={18} aria-hidden="true" />
+                      <span className="sr-only">{HOME.work.labels.newTab}</span>
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id={about.id} className="section border-t border-line bg-surface" aria-labelledby="about-title">
+        <div className="container grid gap-12 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-20">
+          <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-panel bg-slate-1">
+            {PERSON.photo ? (
+              <Image src={PERSON.photo} alt={PERSON.photoAlt} fill sizes="360px" className="object-cover" />
+            ) : (
+              <p className="absolute inset-3 grid place-items-center rounded-lg border-2 border-dashed border-slate-3 p-6 text-center">{about.photoMissing}</p>
+            )}
+          </div>
+          <div>
+            <h2 id="about-title" className="h2">
+              {about.title}
+            </h2>
+            <p className="mt-6 max-w-read text-[18px] md:text-[20px]">{about.text}</p>
+            <h3 className="sr-only">{about.timelineLabel}</h3>
+            <ul className="mt-9 border-y border-line">
+              {JOBS.map((j) => (
+                <li key={j.org} className="flex flex-col border-line py-4 sm:flex-row sm:justify-between [&+&]:border-t">
+                  <span>
+                    <strong className="font-semibold">{j.role}</strong>, {j.org}
+                  </span>
+                  <span className="text-ink-muted">
+                    {j.from} – {j.to}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <a href={PERSON.resume} download className={buttonClass('secondary', 'mt-8')}>
+              <Download size={18} aria-hidden="true" /> {about.resume}
+            </a>
+            <h3 className="mt-12 text-[1.35rem]">{about.stackLabel}</h3>
+            <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              {STACK.map((s) => (
+                <div key={s.group}>
+                  <dt className="font-semibold">{s.group}</dt>
+                  <dd className="text-ink-muted">{s.items.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id={testimonials.id} className="section border-t border-line" aria-labelledby="testimonials-title">
+        <div className="container">
+          <h2 id="testimonials-title" className="h2 max-w-3xl">
+            {testimonials.title}
+          </h2>
+          <ul className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-3 lg:gap-12">
+            {TESTIMONIALS.map((t) => (
+              <li key={t.id} className="border-t border-line-strong pt-6">
+                <figure className="flex h-full flex-col">
+                  <blockquote className="font-display text-[1.35rem] font-medium leading-[1.4] tracking-[-0.015em]">“{t.quote}”</blockquote>
+                  <figcaption className="mt-auto pt-6">
+                    <span className="block font-semibold">{t.name}</span>
+                    <span className="text-ink-muted">{t.role}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id={contact.id} className="section border-t border-line" aria-labelledby="contact-title">
+        <div className="container max-w-[960px]">
+          <h2 id="contact-title" className="text-[2.6rem] leading-[1.02] md:text-[4.25rem]">
+            {contact.title}
+          </h2>
+          <p className="lead mt-4">{contact.text}</p>
+          <div className="mt-10">
+            <IdeaForm />
+          </div>
+          <div className="mt-12 grid gap-8 border-t border-line-strong pt-8 md:grid-cols-2">
+            <div>
+              <h3 className="text-[1.2rem]">{contact.emailLabel}</h3>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a href={`mailto:${PERSON.email}`} className="link break-all py-2">
+                  {PERSON.email}
+                </a>
+                <CopyEmail />
+              </div>
+            </div>
+            <div>
+              <h3 className="text-[1.2rem]">{contact.socialsLabel}</h3>
+              <ul className="mt-2 flex flex-wrap gap-x-6">
+                {SOCIALS.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="link inline-block py-2">
+                      {s.label}
+                      <span className="sr-only"> {HOME.work.labels.newTab}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

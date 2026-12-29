@@ -1,31 +1,28 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
-import { CLUSTERS, COPY, SITE, type NetworkNode } from '@/data/network';
+import { Plus } from 'lucide-react';
+import { HOME, PAGES, SITE, type Project } from '@/content/content';
 import { formatDate, type Post } from '@/content/blog';
-import { skillsOf } from '@/lib/graph';
 import { JsonLd } from './JsonLd';
 import { buttonClass } from './button';
-import ProjectShot from './ProjectShot';
 
-/** Building blocks for the inner pages (projects, blog, services, résumé), in the Network's style. */
+/** Building blocks for the inner pages (projects, blog, services, resume). */
 
 type Crumb = { name: string; href: string };
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const all = [{ name: COPY.pages.home, href: '/' }, ...items];
+  const all = [{ name: PAGES.home, href: '/' }, ...items];
   return (
     <>
-      <nav aria-label={COPY.pages.breadcrumb} className="mb-10">
-        <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+      <nav aria-label={PAGES.breadcrumb} className="mb-8">
+        <ol className="flex flex-wrap items-center gap-x-2 text-[16px] text-ink-muted">
           {all.map((c, i) => (
             <li key={c.href} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true" className="h-px w-5 bg-line-strong" />}
+              {i > 0 && <span aria-hidden="true">/</span>}
               {i === all.length - 1 ? (
-                <span aria-current="page" className="text-ink-muted">
-                  {c.name}
-                </span>
+                <span aria-current="page">{c.name}</span>
               ) : (
-                <Link href={c.href} className="hover:text-ink">
+                <Link href={c.href} className="link py-1 text-ink">
                   {c.name}
                 </Link>
               )}
@@ -44,13 +41,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-export function PageHero({ crumbs, label, title, lead, children }: { crumbs: Crumb[]; label?: string; title: string; lead?: string; children?: React.ReactNode }) {
+export function PageHero({ crumbs, title, lead, children }: { crumbs: Crumb[]; title: string; lead?: string; children?: React.ReactNode }) {
   return (
-    <header className="container pb-14 pt-28 md:pb-20 md:pt-36">
+    <header className="container pb-12 pt-10 md:pb-16 md:pt-16">
       <Breadcrumbs items={crumbs} />
-      {label && <p className="label">{label}</p>}
-      <h1 className="mt-4 max-w-4xl text-5xl leading-[0.98] md:text-7xl">{title}</h1>
-      {lead && <p className="lead mt-6 max-w-2xl">{lead}</p>}
+      <h1 className="max-w-4xl text-[2.5rem] leading-[1.05] md:text-[4rem]">{title}</h1>
+      {lead && <p className="lead mt-6">{lead}</p>}
       {children}
     </header>
   );
@@ -58,7 +54,7 @@ export function PageHero({ crumbs, label, title, lead, children }: { crumbs: Cru
 
 export function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-8 text-3xl md:text-4xl">
+    <h2 id={id} className="mb-8 text-[1.8rem] leading-tight md:text-[2.5rem]">
       {children}
     </h2>
   );
@@ -68,14 +64,14 @@ export function SectionTitle({ id, children }: { id: string; children: React.Rea
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
     <>
-      <div className="divide-y divide-line border-y border-line">
+      <div className="divide-y divide-line-strong border-y border-line-strong">
         {items.map((item, i) => (
           <details key={item.q} className="group" open={i === 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
-              <h3 className="font-sans text-[17px] font-medium tracking-normal">{item.q}</h3>
-              <Plus size={18} aria-hidden="true" className="shrink-0 text-ink-muted transition duration-300 group-open:rotate-45" />
+              <h3 className="font-sans text-[1.15rem] tracking-normal">{item.q}</h3>
+              <Plus size={20} aria-hidden="true" className="shrink-0 transition-transform duration-200 group-open:rotate-45" />
             </summary>
-            <p className="max-w-3xl pb-6 leading-relaxed text-ink-muted">{item.a}</p>
+            <p className="max-w-read pb-6 text-ink-muted">{item.a}</p>
           </details>
         ))}
       </div>
@@ -91,66 +87,54 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function CtaBand() {
-  const C = COPY.pages.cta;
+  const C = PAGES.cta;
   return (
-    <section className="border-t border-line">
-      <div className="container flex flex-col items-start justify-between gap-8 py-20 md:flex-row md:items-end">
+    <section className="border-t border-line bg-surface">
+      <div className="container flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center md:py-20">
         <div>
-          <h2 className="max-w-2xl text-4xl leading-tight md:text-5xl">{C.title}</h2>
-          <p className="lead mt-4 max-w-xl">{C.text}</p>
+          <h2 className="h2">{C.title}</h2>
+          <p className="lead mt-3">{C.text}</p>
         </div>
-        <Link href="/#contact" className={buttonClass('primary')}>
-          {C.button} <ArrowRight size={17} aria-hidden="true" />
+        <Link href={HOME.cta.primary.href} className={buttonClass('primary')}>
+          {C.button}
         </Link>
       </div>
     </section>
   );
 }
 
-export function ProjectCard({ project }: { project: NetworkNode }) {
+/** One project in a list: screenshot when there is a real one, then name, summary and stack. */
+export function ProjectCard({ project: p, heading: H = 'h3' }: { project: Project; heading?: 'h2' | 'h3' }) {
   return (
-    <li className="panel group relative flex flex-col p-5 transition-colors hover:border-line-strong">
-      <ProjectShot node={project} sizes="(min-width: 1024px) 400px, 100vw" />
-      <p className="label mt-5">{project.category}</p>
-      <h3 className="mt-2 text-2xl">
-        <Link href={`/projects/${project.id}`} className="after:absolute after:inset-0">
-          {project.label}
-        </Link>
-      </h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{project.description}</p>
-      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={COPY.labels.stack}>
-        {skillsOf(project.id).map((s) => (
-          <li key={s.id} className="chip !text-[10px]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: CLUSTERS[s.cluster].color }} />
-            {s.label}
-          </li>
-        ))}
-      </ul>
-      {project.links?.live && (
-        <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="relative z-10 mt-auto inline-flex items-center gap-1 pt-5 text-sm text-ink-muted hover:text-ink">
-          {COPY.panel.live} <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+    <li className="relative">
+      {p.image && (
+        <div className="mb-5 overflow-hidden rounded-panel border border-line-strong">
+          <Image src={p.image} alt="" width={1440} height={900} sizes="(min-width: 1024px) 560px, 92vw" className="h-auto w-full" />
+        </div>
       )}
+      <H className="text-[1.5rem] leading-tight">
+        <Link href={`/projects/${p.id}`} className="link decoration-transparent after:absolute after:inset-0">
+          {p.name}
+        </Link>
+      </H>
+      <p className="mt-2 text-ink-muted">{p.summary}</p>
+      {p.stack.length > 0 && <p className="mt-1 text-[16px] text-ink-muted">{p.stack.join(', ')}</p>}
     </li>
   );
 }
 
-export function PostCard({ post }: { post: Post }) {
-  const C = COPY.pages.blog;
+export function PostCard({ post, heading: H = 'h3' }: { post: Post; heading?: 'h2' | 'h3' }) {
   return (
-    <li className="panel group relative flex flex-col p-6 transition-colors hover:border-line-strong">
+    <li className="relative border-t border-line-strong pt-5">
       <p className="label">
-        {post.tag} · <time dateTime={post.date}>{formatDate(post.date)}</time>
+        {post.tag}, <time dateTime={post.date}>{formatDate(post.date)}</time>
       </p>
-      <h3 className="mt-3 text-2xl leading-tight">
-        <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
+      <H className="mt-2 text-[1.5rem] leading-tight">
+        <Link href={`/blog/${post.slug}`} className="link decoration-transparent after:absolute after:inset-0">
           {post.title}
         </Link>
-      </h3>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{post.description}</p>
-      <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-ink">
-        {C.read} <ArrowRight size={15} aria-hidden="true" className="transition group-hover:translate-x-1" />
-      </span>
+      </H>
+      <p className="mt-2 text-ink-muted">{post.description}</p>
     </li>
   );
 }

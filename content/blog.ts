@@ -1,5 +1,5 @@
 /**
- * Blog posts. Paragraphs support **bold** and [links](/path) — see components/ai/RichText.
+ * Blog posts. Paragraphs support **bold** and [links](/path) — see components/ui/RichText.
  * Add a post by adding an object here; it appears on /blog, in the sitemap and gets its own page.
  */
 

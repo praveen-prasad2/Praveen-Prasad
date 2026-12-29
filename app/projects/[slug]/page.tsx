@@ -1,124 +1,110 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { CLUSTERS, COPY, PERSON, SITE } from '@/data/network';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { HOME, PAGES, PERSON, PROJECTS, SITE, TESTIMONIALS, getProject } from '@/content/content';
 import { SERVICE_PAGES } from '@/content/service-pages';
-import { PROJECT_NODES, getProject, skillsOf } from '@/lib/graph';
 import { pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { buttonClass } from '@/components/ui/button';
 import { CtaBand, PageHero, ProjectCard, SectionTitle } from '@/components/ui/Page';
-import ProjectShot from '@/components/ui/ProjectShot';
 
-const C = COPY.pages.projects;
+const C = PAGES.projects;
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => PROJECT_NODES.map((p) => ({ slug: p.id }));
+export const generateStaticParams = () => PROJECTS.map((p) => ({ slug: p.id }));
 
 export async function generateMetadata({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return pageMetadata({ title: `${p.label}: ${p.category} | ${PERSON.name}`, description: `${p.description} ${p.problem ?? ''}`.trim(), path: `/projects/${p.id}` });
+  return pageMetadata({ title: `${p.name}: ${p.category} | ${PERSON.name}`, description: `${p.summary} ${p.problem}`, path: `/projects/${p.id}` });
 }
 
-/** A project's case study: the crawlable version of its detail panel. */
 export default async function ProjectPage({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
-  const skills = skillsOf(p.id);
-  const service = SERVICE_PAGES.find((s) => `/${s.slug}` === p.service);
-  const more = PROJECT_NODES.filter((x) => x.id !== p.id).slice(0, 3);
+  const service = SERVICE_PAGES.find((s) => s.slug === p.service);
+  const quote = TESTIMONIALS.find((t) => t.id === p.testimonial);
+  const more = PROJECTS.filter((x) => x.id !== p.id && x.image).slice(0, 2);
 
   return (
     <>
-      <PageHero crumbs={[{ name: C.h1, href: '/projects' }, { name: p.label, href: `/projects/${p.id}` }]} label={[p.category, p.role].filter(Boolean).join(' · ')} title={p.label} lead={p.description}>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {p.links?.live && (
-            <a href={p.links.live} target="_blank" rel="noopener noreferrer" className={buttonClass('primary')}>
-              {COPY.panel.live} <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          )}
-          {p.links?.github && (
-            <a href={p.links.github} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary')}>
-              {COPY.panel.code} <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          )}
-          <Link href="/" className={buttonClass('secondary')}>
-            <ArrowLeft size={17} aria-hidden="true" /> {C.back}
-          </Link>
-        </div>
+      <PageHero
+        crumbs={[
+          { name: C.h1, href: '/projects' },
+          { name: p.name, href: `/projects/${p.id}` },
+        ]}
+        title={p.name}
+        lead={p.summary}
+      >
+        {p.url && (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'mt-8')}>
+            {C.live} <ArrowUpRight size={18} aria-hidden="true" />
+            <span className="sr-only">{HOME.work.labels.newTab}</span>
+          </a>
+        )}
       </PageHero>
 
-      <div className="container grid gap-12 pb-24 lg:grid-cols-[1.3fr_.7fr]">
-        <article>
-          <ProjectShot node={p} priority sizes="(min-width: 1024px) 760px, 100vw" />
-          {p.problem && (
-            <>
-              <h2 className="mt-12 text-3xl">{COPY.panel.problem}</h2>
-              <p className="lead mt-4">{p.problem}</p>
-            </>
-          )}
-          {p.details?.length ? (
-            <>
-              <h2 className="mt-12 text-3xl">{COPY.panel.built}</h2>
-              <ul className="mt-5 space-y-3">
-                {p.details.map((d) => (
-                  <li key={d} className="flex gap-3 text-lg text-ink-muted">
-                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-hub" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {p.quote && (
-            <figure className="panel mt-12 p-6 md:p-8">
-              <blockquote className="font-display text-2xl leading-snug">“{p.quote.text}”</blockquote>
-              <figcaption className="mt-4 text-ink-muted">
-                {p.quote.name}, {p.quote.role}
-              </figcaption>
-            </figure>
-          )}
-        </article>
-        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          {(skills.length > 0 || p.extraStack?.length) && (
-            <div className="panel p-6">
-              <p className="label">{COPY.panel.stack}</p>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {skills.map((s) => (
-                  <li key={s.id} className="chip !text-ink">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: CLUSTERS[s.cluster].color }} />
-                    {s.label}
-                  </li>
-                ))}
-                {p.extraStack?.map((s) => (
-                  <li key={s} className="chip">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {service && (
-            <Link href={`/${service.slug}`} className="panel group flex items-center justify-between gap-4 p-6 transition-colors hover:border-line-strong">
-              <span>
-                <span className="label block">{C.related}</span>
-                <span className="mt-2 block text-lg">{service.h1}</span>
-              </span>
-              <ArrowRight size={18} aria-hidden="true" className="shrink-0 transition group-hover:translate-x-1" />
-            </Link>
-          )}
-        </aside>
+      <div className="container pb-24">
+        {p.image && (
+          <div className="mb-14 overflow-hidden rounded-panel border border-line-strong">
+            <Image src={p.image} alt={p.imageAlt ?? p.name} width={1440} height={900} priority sizes="(min-width: 1240px) 1144px, 92vw" className="h-auto w-full" />
+          </div>
+        )}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
+          <article className="prose-page max-w-read">
+            <h2 className="!mt-0">{C.problem}</h2>
+            <p>{p.problem}</p>
+            <h2>{C.built}</h2>
+            <ul>
+              {p.details.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+            {quote && (
+              <figure className="mt-12 border-t border-line-strong pt-6">
+                <blockquote className="font-display text-[1.5rem] font-medium leading-[1.35] tracking-[-0.015em]">“{quote.quote}”</blockquote>
+                <figcaption className="mt-4 text-ink-muted">
+                  {quote.name}, {quote.role}
+                </figcaption>
+              </figure>
+            )}
+          </article>
+          <aside className="space-y-8">
+            {p.stack.length > 0 && (
+              <div>
+                <h2 className="text-[1.2rem]">{C.stack}</h2>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {p.stack.map((s) => (
+                    <li key={s} className="chip">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {service && (
+              <div>
+                <h2 className="text-[1.2rem]">{C.related}</h2>
+                <Link href={`/${service.slug}`} className="link mt-1 inline-flex items-center gap-2 py-2">
+                  {service.h1} <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+          </aside>
+        </div>
       </div>
 
-      <section className="container pb-24" aria-labelledby="more-projects">
-        <SectionTitle id="more-projects">{C.more}</SectionTitle>
-        <ul className="grid gap-5 md:grid-cols-3">
-          {more.map((x) => (
-            <ProjectCard key={x.id} project={x} />
-          ))}
-        </ul>
+      <section className="section border-t border-line" aria-labelledby="more-projects">
+        <div className="container">
+          <SectionTitle id="more-projects">{C.more}</SectionTitle>
+          <ul className="grid gap-10 md:grid-cols-2">
+            {more.map((x) => (
+              <ProjectCard key={x.id} project={x} />
+            ))}
+          </ul>
+        </div>
       </section>
       <CtaBand />
 
@@ -126,12 +112,12 @@ export default async function ProjectPage({ params }: Props) {
         data={{
           '@context': 'https://schema.org',
           '@type': 'CreativeWork',
-          name: p.label,
-          description: p.description,
+          name: p.name,
+          description: p.summary,
           url: `${SITE.url}/projects/${p.id}`,
           creator: { '@id': `${SITE.url}/#person` },
-          ...(p.image && !p.placeholder && { image: `${SITE.url}${p.image}` }),
-          keywords: skills.map((s) => s.label).join(', '),
+          ...(p.image && { image: `${SITE.url}${p.image}` }),
+          ...(p.stack.length > 0 && { keywords: p.stack.join(', ') }),
         }}
       />
     </>

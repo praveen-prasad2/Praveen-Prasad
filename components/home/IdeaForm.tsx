@@ -1,0 +1,57 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import { HOME, PERSON } from '@/content/content';
+import { buttonClass } from '@/components/ui/button';
+import Bubble from '@/components/story/Bubble';
+
+const C = HOME.contact;
+
+/** The empty bubble. Send opens a prefilled email; without JavaScript the plain mailto form still works. */
+export default function IdeaForm() {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const [status, setStatus] = useState<string>(C.hint);
+  const [error, setError] = useState(false);
+
+  return (
+    <form
+      action={`mailto:${PERSON.email}`}
+      method="get"
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        const idea = field.current?.value.trim();
+        setError(!idea);
+        setStatus(idea ? C.sent : C.empty);
+        if (!idea) return field.current?.focus();
+        window.location.href = `mailto:${PERSON.email}?subject=${encodeURIComponent(C.subject)}&body=${encodeURIComponent(idea)}`;
+      }}
+    >
+      <input type="hidden" name="subject" value={C.subject} />
+      <Bubble contentClassName="p-5 sm:p-8">
+        <label htmlFor="idea" className="sr-only">
+          {C.fieldLabel}
+        </label>
+        <textarea
+          ref={field}
+          id="idea"
+          name="body"
+          rows={3}
+          required
+          aria-describedby="idea-status"
+          aria-invalid={error}
+          placeholder={C.placeholder}
+          className="block w-full resize-y rounded-lg bg-transparent font-display text-[1.7rem] font-medium leading-[1.2] tracking-[-0.025em] text-ink caret-ink placeholder:text-[#5C4A12] placeholder:opacity-100 sm:text-[2.6rem]"
+        />
+        <div className="mt-4 flex justify-end">
+          <button type="submit" className={buttonClass('primary', 'px-8')}>
+            {C.send}
+          </button>
+        </div>
+      </Bubble>
+      <p id="idea-status" role="status" className={`pt-3 ${error ? 'font-semibold' : 'text-ink-muted'}`}>
+        {status}
+      </p>
+    </form>
+  );
+}

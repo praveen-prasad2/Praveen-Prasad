@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PERSON, SITE } from '@/data/network';
+import { PERSON, SITE } from '@/content/content';
 
-/** The site-wide share image (app/opengraph-image.tsx): a dark render of the network with Praveen's name. */
-export const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: `${PERSON.name} — ${PERSON.role} in Kerala: a network of his skills, projects and experience` };
+/** The site-wide share image, a still of the bubble's story. */
+export const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: `${PERSON.name}, ${PERSON.role} in ${PERSON.region}. Send me the idea. I’ll build the product.` };
 
 /**
  * Page metadata with a canonical URL and matching Open Graph / Twitter tags. The image is passed

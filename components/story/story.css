@@ -1,0 +1,339 @@
+/*
+ * The bubble. In every stage the same coloured sheet sits at the back and its tail shows at the bottom left:
+ * yellow while it is an idea, green once it is live. Sizes come from the container, so it fits any column.
+ */
+.bubble {
+  --sheet: #ffc93c;
+  --radius: 34px;
+  position: relative;
+  margin-bottom: 46px;
+  color: #11161d;
+}
+.bubble.is-live {
+  --sheet: #0b7a3e;
+}
+.bubble-sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--sheet);
+  border-radius: var(--radius) var(--radius) var(--radius) 0;
+}
+.bubble-tail {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 1px);
+  width: 62px;
+  height: 46px;
+  fill: var(--sheet);
+}
+.bubble-content {
+  position: relative;
+}
+.bubble-panel {
+  --radius: 14px;
+  container-type: inline-size;
+}
+.panel-face {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px #c5ced8;
+  aspect-ratio: 560 / 424;
+}
+@container (max-width: 430px) {
+  .panel-face {
+    aspect-ratio: 1 / 0.94;
+  }
+}
+
+/* The example shop. The wireframe uses the same boxes, so one turns into the other in place. */
+.shop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 15% 11.5% 1fr;
+  row-gap: 3.2%;
+  padding-bottom: 3.6cqw;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.shop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 3.6cqw;
+  border-bottom: 1.5px solid #e1e6eb;
+}
+.shop-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.shop-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ebeff3;
+  color: #55606e;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.is-live .shop-status {
+  background: #0b7a3e;
+  color: #fff;
+}
+.is-live .shop-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.shop-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 39%;
+  height: 60%;
+  padding: 0 3px 0 12px;
+  border: 1.5px solid #c5ced8;
+  border-radius: 8px;
+  color: #55606e;
+  white-space: nowrap;
+}
+.shop-link b {
+  display: grid;
+  place-items: center;
+  height: calc(100% - 6px);
+  padding: 0 11px;
+  border-radius: 5px;
+  background: #e1e6eb;
+  font-weight: 600;
+}
+.is-live .shop-link {
+  color: #11161d;
+}
+.is-live .shop-link b {
+  background: #11161d;
+  color: #fff;
+}
+.shop-import {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 3.6cqw;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #f5f7f9;
+  color: #55606e;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.shop-import svg {
+  flex: none;
+  width: 18px;
+  height: 22px;
+  stroke: #11161d;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3cqw;
+  margin: 0 3.6cqw;
+  min-height: 0;
+}
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1.5px solid #dde3e9;
+  border-radius: 10px;
+}
+.shop-pic {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: #dde5ed;
+}
+.shop-card:nth-child(2) .shop-pic {
+  background: #cbd6e1;
+}
+.shop-pic svg {
+  height: 100%;
+  width: 100%;
+  max-height: 160px;
+}
+.shop-text {
+  padding: 11px 13px 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.shop-text span {
+  display: block;
+  color: #55606e;
+  font-weight: 500;
+}
+@container (max-width: 430px) {
+  .shop-name {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .shop-status {
+    padding: 2px 7px;
+    font-size: 13px;
+  }
+  .shop-link {
+    width: auto;
+    height: 72%;
+    padding-left: 3px;
+  }
+  .shop-link span {
+    display: none;
+  }
+  .shop-import {
+    font-size: 13px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .shop-text {
+    padding: 7px 6px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+}
+
+/* Wireframe: same grid, drawn as a sketch. */
+.wire .shop-head,
+.wire .shop-link,
+.wire .shop-import,
+.wire .shop-card {
+  border-color: #11161d;
+}
+.wire .shop-import {
+  border: 1.5px solid #11161d;
+  background: none;
+}
+.wire .shop-pic,
+.wire .shop-card:nth-child(2) .shop-pic {
+  background: none;
+  border-bottom: 1.5px solid #11161d;
+}
+.wire .shop-pic svg {
+  max-height: none;
+}
+.wire i {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: #b4bfca;
+}
+.wire .shop-text i + i {
+  width: 58%;
+  margin-top: 13px;
+}
+.word-tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 11px 11px 11px 2px;
+  background: #ffc93c;
+  color: #11161d;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Layers: each sheet is the same panel, laid flat with one 2D matrix. Units: 1u = 1/680 of the width. */
+.layers {
+  container-type: inline-size;
+  aspect-ratio: 680 / 560;
+}
+.layers-stage {
+  --u: calc(100cqw / 680);
+  position: relative;
+  height: 100%;
+}
+.layer {
+  position: absolute;
+  left: 0;
+  top: calc((92 + var(--i) * 76) * var(--u));
+  width: calc(560 * var(--u));
+  height: calc(424 * var(--u));
+  transform-origin: 0 0;
+  transform: matrix(0.5664, -0.1482, 0.2522, 0.3329, 0, 0);
+  container-type: inline-size;
+}
+.layer-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px #93a2b1;
+}
+.layer-face > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.layers-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.layer-label {
+  position: absolute;
+  left: 70%;
+  top: calc((177 + var(--i) * 76) * var(--u));
+  line-height: 1.3;
+}
+.layer-label b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.layer-label span {
+  display: block;
+  color: #55606e;
+  font-size: 15px;
+}
+@container (max-width: 520px) {
+  .layer-label b {
+    font-size: 15px;
+  }
+  .layer-label span {
+    display: none;
+  }
+}
+.typing-dots {
+  display: inline-flex;
+  gap: 7px;
+}
+.typing-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #11161d;
+}
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 5px;
+  background: #11161d;
+  vertical-align: -0.12em;
+}
