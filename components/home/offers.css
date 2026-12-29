@@ -1,0 +1,234 @@
+/*
+ * The four offer demos. Each round starts and ends on the still picture: it clears in the first 8%, plays,
+ * and rests from about 65%. All animations share one length (see OfferRow.tsx).
+ */
+.offer-demo {
+  --round: 4.2s;
+}
+.demo-swap {
+  display: grid;
+}
+.demo-swap > * {
+  grid-area: 1 / 1;
+}
+.demo-before,
+.demo-dots,
+.demo-fly {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing :is(.demo-1, .demo-2, .demo-3, .demo-before, .demo-after, .demo-dots, .demo-fly, .demo-press, .demo-line-1, .demo-line-2) {
+    animation: var(--play) var(--round) cubic-bezier(0.22, 0.7, 0.2, 1) infinite;
+  }
+  .demo-1 {
+    --play: demo-1;
+  }
+  .demo-2 {
+    --play: demo-2;
+  }
+  .demo-3 {
+    --play: demo-3;
+  }
+  .demo-line-1,
+  .demo-line-2 {
+    transform-origin: top;
+    --play: demo-line-1;
+  }
+  .demo-line-2 {
+    --play: demo-line-2;
+  }
+  .demo-before {
+    --play: demo-before;
+  }
+  .demo-after {
+    --play: demo-after;
+  }
+  .demo-dots {
+    --play: demo-dots;
+  }
+  .demo-press {
+    --play: demo-press;
+  }
+  .demo-fly {
+    --play: demo-fly;
+  }
+}
+
+/* Parts that arrive one after another. */
+@keyframes demo-1 {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  6% {
+    opacity: 0;
+    transform: none;
+  }
+  8% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  18%,
+  99% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes demo-2 {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  6% {
+    opacity: 0;
+    transform: none;
+  }
+  8%,
+  32% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  42%,
+  99% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes demo-3 {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  6% {
+    opacity: 0;
+    transform: none;
+  }
+  8%,
+  54% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  64%,
+  99% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The lines between them. */
+@keyframes demo-line-1 {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  6% {
+    opacity: 0;
+    transform: none;
+  }
+  8%,
+  22% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  32%,
+  99% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes demo-line-2 {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  6% {
+    opacity: 0;
+    transform: none;
+  }
+  8%,
+  44% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  54%,
+  99% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* A value that changes halfway: the old one shows until 42%. */
+@keyframes demo-before {
+  0%,
+  5%,
+  42%,
+  100% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  6% {
+    opacity: 1;
+    animation-timing-function: step-end;
+  }
+}
+@keyframes demo-after {
+  0%,
+  42%,
+  100% {
+    opacity: 1;
+    animation-timing-function: step-end;
+  }
+  6% {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+}
+/* The AI is reading, then it answers. */
+@keyframes demo-dots {
+  0%,
+  20%,
+  34%,
+  100% {
+    opacity: 0;
+  }
+  23%,
+  31% {
+    opacity: 1;
+  }
+}
+/* The button is pressed and the stool goes to the cart. */
+@keyframes demo-press {
+  0%,
+  14%,
+  24%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: scale(0.94);
+  }
+}
+@keyframes demo-fly {
+  0%,
+  20% {
+    opacity: 0;
+    transform: none;
+  }
+  23% {
+    opacity: 1;
+    transform: none;
+  }
+  40% {
+    opacity: 1;
+    transform: translate(var(--to-cart)) scale(0.4);
+  }
+  43%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--to-cart)) scale(0.4);
+  }
+}

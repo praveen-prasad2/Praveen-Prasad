@@ -22,7 +22,7 @@ export default function MobileMenu({ items, menuLabel, navLabel }: { items: NavL
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
       }}
     >
-      <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-control border-[1.5px] border-line-strong bg-surface [&::-webkit-details-marker]:hidden">
+      <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-control border-[1.5px] border-line-strong bg-surface transition-transform duration-200 ease-out group-data-[compact]/bar:translate-y-[7px] group-data-[compact]/bar:scale-[0.88] [&::-webkit-details-marker]:hidden">
         <Menu size={20} aria-hidden="true" />
         <span className="sr-only">{menuLabel}</span>
       </summary>

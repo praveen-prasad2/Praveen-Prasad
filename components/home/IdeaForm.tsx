@@ -29,17 +29,20 @@ export default function IdeaForm({ copy: C, email, buttonClassName }: { copy: ty
         <label htmlFor="idea" className="sr-only">
           {C.fieldLabel}
         </label>
-        <textarea
-          ref={field}
-          id="idea"
-          name="body"
-          rows={3}
-          required
-          aria-describedby="idea-status"
-          aria-invalid={error}
-          placeholder={C.placeholder}
-          className="block w-full resize-y rounded-lg bg-transparent font-display text-[1.7rem] font-medium leading-[1.2] tracking-[-0.025em] text-ink caret-ink placeholder:text-[#5C4A12] placeholder:opacity-100 sm:text-[2.6rem]"
-        />
+        <div className="relative font-display text-[1.7rem] leading-[1.2] sm:text-[2.6rem]">
+          <textarea
+            ref={field}
+            id="idea"
+            name="body"
+            rows={3}
+            required
+            aria-describedby="idea-status"
+            aria-invalid={error}
+            placeholder={C.placeholder}
+            className="block w-full resize-y rounded-lg bg-transparent font-display text-[1.7rem] font-medium leading-[1.2] tracking-[-0.025em] text-ink caret-ink placeholder:text-[#5C4A12] placeholder:opacity-100 sm:text-[2.6rem]"
+          />
+          <span className="idea-cursor" aria-hidden="true" />
+        </div>
         <div className="mt-4 flex justify-end">
           <button type="submit" className={buttonClassName}>
             {C.send}

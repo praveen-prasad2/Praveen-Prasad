@@ -1,0 +1,79 @@
+/* What InView.tsx plays. The finished state is always the plain, unmarked one. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Selected work: the row is one line, then opens downwards into the screenshot. The facts follow. */
+  .work-open[data-view] > .work-shot {
+    clip-path: inset(0 0 0 0 round 14px);
+    transition: clip-path 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .work-open[data-view] > .work-facts {
+    transition: opacity 0.4s ease-out 0.4s;
+  }
+  .work-open[data-view='wait']:not(:focus-within) > .work-shot {
+    clip-path: inset(0 0 100% 0 round 14px);
+  }
+  .work-open[data-view='wait']:not(:focus-within) > .work-facts {
+    opacity: 0;
+  }
+
+  /* Orbit: someone is typing. Three rounds, then the dots rest. */
+  .orbit[data-view='in'] .typing-dots i {
+    animation: typing 1.4s ease-out 3;
+  }
+  .typing-dots i:nth-child(2) {
+    animation-delay: 0.16s !important;
+  }
+  .typing-dots i:nth-child(3) {
+    animation-delay: 0.32s !important;
+  }
+
+  /* Contact: the bubble comes back, growing from its tail, and waits with a blinking cursor. */
+  .idea-return[data-view] .bubble-sheet {
+    clip-path: inset(0 0 0 0 round 34px 34px 34px 0);
+    transition: clip-path 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .idea-return[data-view] .bubble-content {
+    transition: opacity 0.25s ease-out 0.35s;
+  }
+  .idea-return[data-view='wait']:not(:focus-within) .bubble-sheet {
+    clip-path: inset(68% 78% 0 0 round 34px 34px 34px 0);
+  }
+  .idea-return[data-view='wait']:not(:focus-within) .bubble-content {
+    opacity: 0;
+  }
+  .idea-return[data-view='in'] .idea-cursor {
+    animation: blink 1s step-end 0.6s 4;
+  }
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  25% {
+    opacity: 0.35;
+    transform: translateY(-5px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Stands where typing will start. The real cursor takes over on focus. */
+.idea-cursor {
+  position: absolute;
+  left: 0;
+  top: 0.08em;
+  width: 3px;
+  height: 1.05em;
+  margin-left: -5px;
+  background: #11161d;
+  pointer-events: none;
+}
+textarea:focus ~ .idea-cursor,
+textarea:not(:placeholder-shown) ~ .idea-cursor {
+  display: none;
+}

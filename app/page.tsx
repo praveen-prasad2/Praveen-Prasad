@@ -11,6 +11,7 @@ import Bubble from '@/components/story/Bubble';
 import HeroBubble from '@/components/story/HeroBubble';
 import HowMotion from '@/components/story/HowMotion';
 import Story from '@/components/story/Story';
+import InView from '@/components/ui/InView';
 import { Stage } from '@/components/story/Stages';
 
 const { cta, hero, proof, how, ventures, about, testimonials, contact } = HOME;
@@ -108,13 +109,15 @@ export default function Home() {
                   <p className="font-medium">{v.role}</p>
                   <p className="mt-2 text-ink-muted">{v.text}</p>
                   {!v.url && (
-                    <Bubble className="mt-5 w-fit [--radius:24px]" contentClassName="px-7 py-4">
-                      <span aria-hidden="true" className="typing-dots">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    </Bubble>
+                    <InView className="orbit">
+                      <Bubble className="mt-5 w-fit [--radius:24px]" contentClassName="px-7 py-4">
+                        <span aria-hidden="true" className="typing-dots">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      </Bubble>
+                    </InView>
                   )}
                   {v.url && (
                     <a href={v.url} target="_blank" rel="noopener noreferrer" className="link mt-2 inline-flex items-center gap-1 py-2 font-semibold">
@@ -199,9 +202,9 @@ export default function Home() {
             {contact.title}
           </h2>
           <p className="lead mt-4">{contact.text}</p>
-          <div className="mt-10">
+          <InView className="idea-return mt-10">
             <IdeaForm copy={contact} email={PERSON.email} buttonClassName={buttonClass('primary', 'px-8')} />
-          </div>
+          </InView>
           <div className="mt-12 grid gap-8 border-t border-line-strong pt-8 md:grid-cols-2">
             <div>
               <h3 className="text-[1.2rem]">{contact.emailLabel}</h3>

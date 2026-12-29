@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { HOME, getProject, type Project } from '@/content/content';
+import InView from '@/components/ui/InView';
 import { hostOf } from '@/lib/url';
 
 const C = HOME.work;
@@ -14,13 +15,13 @@ function Row({ p }: { p: Project }) {
         <span className="sr-only">{L.problem}: </span>
         {p.problem}
       </p>
-      <div className="mt-8 grid gap-8 md:mt-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+      <InView className="work-open mt-8 grid gap-8 md:mt-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
         {p.image && (
-          <div className="overflow-hidden rounded-panel border border-line-strong bg-surface">
+          <div className="work-shot overflow-hidden rounded-panel border border-line-strong bg-surface">
             <Image src={p.image} alt={p.imageAlt ?? p.name} width={1440} height={900} sizes="(min-width: 1240px) 790px, (min-width: 1024px) 65vw, 92vw" className="h-auto w-full" />
           </div>
         )}
-        <dl className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:gap-6">
+        <dl className="work-facts grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:gap-6">
           <div className="sm:col-span-2 lg:col-span-1">
             <dt className="label">{L.built}</dt>
             <dd className="mt-1 text-[1.15rem] font-medium leading-snug">{p.built}</dd>
@@ -45,7 +46,7 @@ function Row({ p }: { p: Project }) {
             </div>
           )}
         </dl>
-      </div>
+      </InView>
     </article>
   );
 }

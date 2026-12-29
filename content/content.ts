@@ -300,16 +300,16 @@ export const HOME = {
     id: 'services',
     title: 'What I can build for you',
     items: [
-      { demo: 'app' as OfferDemo, name: 'Web apps and SaaS', text: 'Software your team or customers use in the browser. Bookings, stock, orders, accounts: whatever you now keep in notebooks and spreadsheets.' },
+      { demo: 'app' as OfferDemo, name: 'Web apps and SaaS', text: 'Software your team or customers use in the browser. Bookings, stock, orders, accounts: whatever you now keep in notebooks and spreadsheets.', link: { label: 'Example: DealerStaq', href: '/projects/dealerstaq' } },
       { demo: 'ai' as OfferDemo, name: 'AI features and agents', text: 'AI that answers customers, reads documents or handles a task from start to finish, using your own information.', link: { label: 'About AI chatbots', href: '/ai-chatbot-development-kerala' } },
       { demo: 'automation' as OfferDemo, name: 'Business automation', text: 'The copying, reminding and reporting your team does every day, done by itself.', link: { label: 'About automation', href: '/ai-automation-kerala' } },
-      { demo: 'store' as OfferDemo, name: 'Websites and online stores', text: 'A fast site that explains what you sell and makes it easy to buy or get in touch.' },
+      { demo: 'store' as OfferDemo, name: 'Websites and online stores', text: 'A fast site that explains what you sell and makes it easy to buy or get in touch.', link: { label: 'Example: Zenith Drugstore', href: '/projects/zenith-drugstore' } },
     ],
     demos: {
-      app: { title: 'Today’s bookings', rows: [['10:00', 'Car service', 'Done'], ['11:30', 'Oil change', 'Started'], ['14:00', 'Wheel check', 'New']] },
+      app: { title: 'Today’s bookings', rows: [['10:00', 'Car service', 'Done'], ['11:30', 'Oil change', 'Started'], ['14:00', 'Wheel check', 'New']], before: 'Started' },
       ai: { question: 'Do you deliver to Kochi?', answer: 'Yes. Delivery to Kochi takes two days.', source: 'From your delivery policy' },
       automation: { steps: ['New enquiry arrives', 'Added to your sheet', 'Reminder sent to you'] },
-      store: { product: 'Wooden stool', price: '₹1,650', button: 'Add to cart', cart: 'Cart: 1' },
+      store: { product: 'Wooden stool', price: '₹1,650', button: 'Add to cart', cart: 'Cart: 1', cartBefore: 'Cart: 0' },
     },
   },
   ventures: {
